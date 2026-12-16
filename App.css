@@ -1,0 +1,302 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #050507;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+}
+
+.mobile-shell {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background-color: #0d0d0f;
+  border-left: 1px solid #1f1f24;
+  border-right: 1px solid #1f1f24;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-bottom: 70px;
+}
+
+/* Top Header */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #0d0d0f;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #1c1c22;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.brand-title span {
+  color: #ffde00; /* Whatnot Yellow */
+}
+
+.search-pill {
+  background: #1a1a20;
+  color: #9ca3af;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: 1px solid #27272f;
+}
+
+/* Category Chips */
+.chips {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+}
+
+.chip {
+  background: #1a1a20;
+  color: #e5e7eb;
+  padding: 6px 14px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+}
+
+.chip.active {
+  background: #ffde00;
+  color: #000000;
+}
+
+/* 2-Column Live Feed */
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 8px 16px 20px;
+}
+
+.stream-card {
+  background: #16161b;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #222229;
+  transition: transform 0.15s;
+}
+
+.stream-card:active {
+  transform: scale(0.98);
+}
+
+.stream-thumb {
+  height: 200px;
+  position: relative;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: cover;
+  background-position: center;
+}
+
+.live-badge {
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.price-tag {
+  background: rgba(0, 0, 0, 0.78);
+  color: #ffde00;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.stream-info {
+  padding: 10px;
+}
+
+.stream-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #f9fafb;
+}
+
+.stream-host {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Live Room Screen */
+.live-room {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 70px);
+  background: linear-gradient(180deg, #1b1926 0%, #0d0d0f 65%);
+  padding: 16px;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewer-pill {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stage-showcase {
+  text-align: center;
+  margin: auto 0;
+  padding: 20px 10px;
+}
+
+.stage-showcase img {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid #ffde00;
+  margin-bottom: 12px;
+}
+
+.chat-feed {
+  max-height: 120px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chat-msg {
+  background: rgba(26, 26, 32, 0.85);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  width: fit-content;
+}
+
+.chat-msg strong {
+  color: #ffde00;
+}
+
+/* Auction Control Card + Big Yellow Bid Button */
+.auction-dock {
+  background: #16161b;
+  border: 1px solid #2a2a35;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.bid-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.current-bid {
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffde00;
+}
+
+.timer-pill {
+  background: #2b2400;
+  color: #ffde00;
+  border: 1px solid #ffde00;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.big-yellow-bid {
+  width: 100%;
+  background: #ffde00;
+  color: #000000;
+  border: none;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(255, 222, 0, 0.3);
+}
+
+.big-yellow-bid:active {
+  transform: scale(0.98);
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 420px;
+  height: 64px;
+  background: #121216;
+  border-top: 1px solid #222229;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 20;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  color: #ffde00;
+}
